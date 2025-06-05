@@ -4,6 +4,7 @@ Sovellusta voidaan käyttää suoraan lähdekoodista Python-tulkin avulla. Jakel
 
 Esikäännös luo kansiot dist ja build, johon sovellus käännetään. Myöhempiä käännöksiä varten luodaan .spec-tiedosto. Seuraavassa esimerkissä on administrative.spec-tiedoston sisältö:
 
+'''python
 # -*- mode: python ; coding: utf-8 -*-
 
 
@@ -48,3 +49,4 @@ coll = COLLECT(
     upx_exclude=[],
     name='administrative',
 )
+'''
