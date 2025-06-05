@@ -1,23 +1,50 @@
-# Jakelun alustus
+# Sovelluksen muuttaminen ajettavaksi tiedostoksi
 
-Python-sovellus vaatii käyttäjältä Python-tulkin toimiakseen. Jos halutaan tehdä ilman tulkkia toimiva sovellus, luodaan asennuspaketti, joka sisältää Python-linkkikirjaston (dll) ja tarvittavat Python-kirjastot ja -modulit sekä muut sovelluksen käyttämät tiedostot. Asennuspaketin lisäksi voidaan luoda asennusohjelma (installer).
+Sovellusta voidaan käyttää suoraan lähdekoodista Python-tulkin avulla. Jakelua varten se kannattaa kuitenkin muuttaa ajettavaksi tiedostoksi. Muunnos tehdään PyInstaller-ohjelmalla. Ohjelma asennetaan komennolla pip install -U pyinstaller. Qt-sovelluksen pääohjelma esikäännetään, jolloin luodaan tarvittavat hakemistot ja konfiguraatiotiedosto tulevia käännöksiä varten. administrative.py käännetään komennolla pyinstaller administrative.py.
 
-## Jakelu Github-repositoriosta
+Esikäännös luo kansiot dist ja build, johon sovellus käännetään. Myöhempiä käännöksiä varten luodaan .spec-tiedosto. Seuraavassa esimerkissä on administrative.spec-tiedoston sisältö:
 
-## Työvaiheet
-1. Kloonataan repositorio paikalliselle koneelle
-2. Luodaan Python-virtuaaliympäristö
-3. Päivitetään `pip` uusimpaan versioon
-4. Ladataan tarvittavat ulkoiset kirjastot `pip`-komentojen avulla
+# -*- mode: python ; coding: utf-8 -*-
 
-### Virtuaaliympäristön luominen
-Jotta sovelluksen vaatimat kirjastot eivät sotkisi koneen muiden Python-ohjelmien toimintaa, luodaan virtuaaliympäristö, jonka Python-tulkkia käytetään sovelluksen ohjelmoinnissa, ja johon lisäkirjastot asennetaan.
-Virtuaaliympäristö luodaan terminaalissa komennolla `python -m venv venv`. Komento luo hakemiston `venv`. Sen alihakemistosta löytyy aktivointikomento `Activate.ps1` joka käynnistetään terminaalissa komennolla `...\venv\Scripts> .\Activate`. Merkintä `...` tarkoittaa polun alkuosaa, joka riippuu siitä, mihin hakemistoon repositorio on kloonattu. Aktivoinnin jälkeen vaihdetaan Python-tulkiksi `venv`-hakemiston Python tulkki:
 
-![image](https://user-images.githubusercontent.com/24242044/218056845-51bf3a58-7521-4651-b92a-bd75e5f49797.png)
+a = Analysis(
+    ['administrative.py'],
+    pathex=[],
+    binaries=[],
+    datas=[],
+    hiddenimports=[],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)
 
-### Kirjastojen lataaminen
-Sovellus saattaa käyttää kirjastoja. Python-terminologiassa kaikki Python-tiedostot, joita ohjelma käyttää, ovat moduuleja (module). Yleisesti käytetään kuitenkin termiä kirjasto, kun tarkoitetaan erikseen ladattavaa Python tiedostoa, jonka joku toinen on kirjoittanut yleiseen käyttöön. Kirjasto voi olla ulkoinen kirjasto, joka on otettava käyttöön erikseen asentamalla tai sisäinen kirjasto, joko tulee Python-tulkin mukana.
-
-Esimerkiksi jos sovellus tarvitsee **Qt**-käyttöliittymän kirjastoja, ne asennetaan komennolla `pip install PyQt5`. Ennen kirjastojen asennusta kannattaa päivittää kirjastojen asennusohjelma komennolla `pip install --upgrade pip`.
-
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name='administrative',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    console=True,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    name='administrative',
+)
