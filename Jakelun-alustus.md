@@ -1,6 +1,6 @@
 # Sovelluksen muuttaminen ajettavaksi tiedostoksi
 
-Sovellusta voidaan käyttää suoraan lähdekoodista Python-tulkin avulla. Jakelua varten se kannattaa kuitenkin muuttaa ajettavaksi tiedostoksi. Muunnos tehdään PyInstaller-ohjelmalla. Ohjelma asennetaan komennolla pip install -U pyinstaller. Qt-sovelluksen pääohjelma esikäännetään, jolloin luodaan tarvittavat hakemistot ja konfiguraatiotiedosto tulevia käännöksiä varten. administrative.py käännetään komennolla pyinstaller administrative.py.
+Sovellusta voidaan käyttää suoraan lähdekoodista Python-tulkin avulla. Jakelua varten se kannattaa kuitenkin muuttaa ajettavaksi tiedostoksi. Muunnos tehdään PyInstaller-ohjelmalla. Ohjelma asennetaan komennolla <pip install -U pyinstaller>. Qt-sovelluksen pääohjelma esikäännetään, jolloin luodaan tarvittavat hakemistot ja konfiguraatiotiedosto tulevia käännöksiä varten. administrative.py käännetään komennolla pyinstaller administrative.py.
 
 Esikäännös luo kansiot dist ja build, johon sovellus käännetään. Myöhempiä käännöksiä varten luodaan .spec-tiedosto. Seuraavassa esimerkissä on administrative.spec-tiedoston sisältö:
 
