@@ -60,3 +60,9 @@ Seuraavassa kuvassa näkyy pyinstallerin luoma `dist`-hakemisto resurssien halli
 PyInstaller-ohjelman dokumentaation mukaan resurssit, kuten kuva- ja äänitiedostot kannattaa tallentaa saman nimiseen kansioon, kuin mitä lähdekoodissa on käytetty. Esim. `noPicture.png`, joka sijaitsee repositorion `uiPictures`-kansiossa voidaan kopioida sovelukseen seuraavalla monikolla `('uiPictures\noPicture.png', 'uipictures')`. Jokerimerkkien avulla voidaan kopioida kaikki tietyn tyyppiset tiedostot, esim. png-kuvatiedostot, `('uiPictures\*.png', 'uipictures')`. PyInstallerissa voidaan käyttää hakemistoerottimena sekä Windowsin `\`-merkkiä että muissa käyttöjärjestelmissä `/`-merkkiä. Huomaa, että nykyisin `\` on myös erikoismerkkien tunniste (escape character), joloin kenoviiva on `\\`. Tämä saattaa aiheutta ongelmia käännöksen suorittamisessa, joten kannataa käyttää kauttaviivaa `/`.
 
 Sovellus ei kuitenkaan aina osaa hakea tiedostoja `_internal`-kansiosta. Autolainaussovelluksen kuva- ja äänikansiot kopioidaan ennen lopullista jakelupaketin tekoa sovelluksen kansioon, joka on hallintasovelluksessa `dist\administrative`. Myös `settings.json`-tiedoston voi kopioida, jolloin sovelluksella on oletusarvot sisältävä asetustiedosto valmiina.
+
+# Asennusohjelman rakentaminen
+
+Sovelluksen asentaminen tapahtuu NSIS-ohjelman avulla. Repostioriossa on `template.nsi`-skripti, joka sisältää tarvittavat tiedot varsinaisen asennukskriptin rakentamiseen. Varsinainen asennusskripti on `administrative.nsi`. Asiakasohjelman repositoriossa (https://github.com/TiViOpetus/Autolainaus_Asiakas) on vastaavat asennusskriptit.
+
+Asennuskripti käännetään asennusohjelmaksi joko NSIS-ohjelmassa valitsemalla Compile NSI scripts. Sovellukselle voi myös tehdä yksinkertaisen asennuspaketin kopioimalla repositoroion `dist\administrative`-hakemiston sisällön ja tekemällä siitä zip-pakatun tiedoston ja käyttämällä NSIS-ohjelman tomintoa `Installer based on .ZIP file`.
